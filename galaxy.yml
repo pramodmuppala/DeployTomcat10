@@ -1,0 +1,25 @@
+namespace: pramodmuppala
+name: deploy_tomcat10
+version: 1.0.0
+readme: README.md
+authors:
+  - Pramod Kumar Muppala (https://github.com/pramodmuppala)
+description: Generate, validate and deploy Tomcat 10 configuration, then restart the instance.
+license:
+  - Apache-2.0
+tags:
+  - tomcat
+  - java
+  - middleware
+  - deployment
+  - configuration
+dependencies: {}
+repository: https://github.com/pramodmuppala/DeployTomcat10
+documentation: https://github.com/pramodmuppala/DeployTomcat10#readme
+homepage: https://github.com/pramodmuppala/DeployTomcat10
+issues: https://github.com/pramodmuppala/DeployTomcat10/issues
+build_ignore:
+  - ansible.log
+  - hosts
+  - "*.tar.gz"
+  - .github

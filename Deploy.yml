@@ -12,7 +12,6 @@
     - create_setenv_script
     - validate_setenv_script
     - create_server_xml
-    - validate_server_xml
     - copy_config_files
     - shutdown
     - startup  
