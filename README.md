@@ -91,18 +91,9 @@ The main playbook is `Deploy.yml` and runs the following roles in order:
 1. `create_setenv_script`
 2. `validate_setenv_script`
 3. `create_server_xml`
-4. `validate_server_xml` *(referenced in playbook; role is currently missing from the repository)*
-5. `copy_config_files`
-6. `shutdown`
-7. `startup`
-
-### Important note about missing role
-
-`Deploy.yml` references a role named `validate_server_xml`, but that role directory does **not** exist in the current project tree.
-
-You have two options:
-- **Remove** `validate_server_xml` from `Deploy.yml` (since `create_server_xml` already validates XML and runs `configtest`), or
-- **Add** a `roles/validate_server_xml/` role if you want validation separated into its own role.
+4. `copy_config_files`
+5. `shutdown`
+6. `startup`
 
 ## Running the Playbook
 
@@ -146,18 +137,13 @@ Before deploying updated files, the project attempts to back up:
 
 ## Troubleshooting
 
-### 1) `validate_server_xml` role not found
-**Error:** Ansible reports missing role `validate_server_xml`
-
-**Fix:** Remove it from `Deploy.yml` or create the missing role.
-
-### 2) `xmllint` command not found
+### 1) `xmllint` command not found
 Install XML utilities package for your OS (e.g., `libxml2-utils` on Debian/Ubuntu).
 
-### 3) Permission denied writing to Tomcat directories
+### 2) Permission denied writing to Tomcat directories
 Ensure the user can run with `become: yes` and has sudo privileges.
 
-### 4) Tomcat `configtest` fails
+### 3) Tomcat `configtest` fails
 Verify:
 - `tomcat.catalina_home` is correct
 - `tomcat.catalina_base` is correct
@@ -166,7 +152,6 @@ Verify:
 
 ## Suggested Improvements
 
-- Add the missing `validate_server_xml` role or remove it from the playbook
 - Create staging directories explicitly before rendering templates
 - Add a real `healthcheck` role step after startup using `tomcat.health_url`
 - Fix inventory typo (`locahost` → `localhost`)
